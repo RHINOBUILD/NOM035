@@ -206,7 +206,7 @@ dialog::backdrop{background:rgba(11,37,69,.45)}
 'use strict';
 const CFG=window.NOM035_CONFIG||{};
 const qs=new URLSearchParams(location.search);
-const API=(qs.get('api')||CFG.API_URL||'').trim();
+const API=(CFG.API_URL||'').trim();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LV=n=>NIVELES.indexOf(n);
@@ -323,7 +323,7 @@ async function eliminarCentro(c){
 /* ---- Compartir ---- */
 function urlEncuesta(c){
   let base=CFG.ENCUESTA_URL||new URL('encuesta.html',location.href).href;
-  const u=new URL(base,location.href);u.searchParams.set('c',c.codigo);if(qs.get('api')) u.searchParams.set('api',API);return u.href;
+  const u=new URL(base,location.href);u.searchParams.set('c',c.codigo);return u.href;
 }
 let shareC=null;
 function compartir(c){
