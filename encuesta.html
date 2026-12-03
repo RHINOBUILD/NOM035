@@ -135,7 +135,7 @@ ul.inst li{margin:4px 0;font-size:15px}
 (function(){
 'use strict';
 const qs=new URLSearchParams(location.search);
-const API=(qs.get('api')||(window.NOM035_CONFIG&&window.NOM035_CONFIG.API_URL)||'').trim();
+const API=((window.NOM035_CONFIG&&window.NOM035_CONFIG.API_URL)||'').trim();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
